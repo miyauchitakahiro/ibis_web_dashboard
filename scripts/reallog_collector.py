@@ -22,7 +22,7 @@ import sys
 
 import ssl_log_parser
 
-GDRIVE_FOLDER_ID = "1Z_kMspBYE7Cj15tJSIKDWFPdfwco7nED"
+GDRIVE_FOLDER_ID = "1fxG_CvbShHR9rBcj7bLq3OGVCB3Qd_4i"
 
 # スクリプトはリポジトリルートから実行されることを前提とするが、
 # scripts/ ディレクトリから実行された場合でも正しく動作するよう CWD を基準にする
