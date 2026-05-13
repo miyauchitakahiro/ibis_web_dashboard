@@ -37,6 +37,7 @@ jobs:
 
   collect-build-data:
     runs-on: ubuntu-latest
+    if: false  # 別リポジトリ ibis-ssl/crane を参照するため GH_PAT 必須。GITHUB_TOKEN では権限不足のためスキップ
     needs: detect-mode
     permissions:
       actions: read
@@ -81,6 +82,7 @@ jobs:
 
   collect-match-data:
     runs-on: ubuntu-latest
+    if: false  # 別リポジトリ ibis-ssl/crane を参照するため GH_PAT 必須。GITHUB_TOKEN では権限不足のためスキップ
     needs: detect-mode
     permissions:
       actions: read
@@ -125,6 +127,7 @@ jobs:
 
   collect-goal-scenes:
     runs-on: ubuntu-latest
+    if: false  # 別リポジトリ ibis-ssl/crane を参照するため GH_PAT 必須。GITHUB_TOKEN では権限不足のためスキップ
     needs: detect-mode
     permissions:
       actions: read
@@ -255,12 +258,9 @@ jobs:
 
   deploy:
     runs-on: ubuntu-latest
-    needs: [collect-build-data, collect-match-data, collect-goal-scenes, collect-reallog-data]
+    needs: [collect-reallog-data]
     if: >-
       always() &&
-      needs.collect-build-data.result == 'success' &&
-      needs.collect-match-data.result == 'success' &&
-      needs.collect-goal-scenes.result == 'success' &&
       (needs.collect-reallog-data.result == 'success' ||
        needs.collect-reallog-data.result == 'failure')
     permissions:
@@ -270,23 +270,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Download crane-data
-        uses: actions/download-artifact@v8
-        with:
-          name: crane-data
-          path: public/
+      # - name: Download crane-data
+      #   uses: actions/download-artifact@v8
+      #   with:
+      #     name: crane-data
+      #     path: public/
 
-      - name: Download match-data
-        uses: actions/download-artifact@v8
-        with:
-          name: match-data
-          path: public/
+      # - name: Download match-data
+      #   uses: actions/download-artifact@v8
+      #   with:
+      #     name: match-data
+      #     path: public/
 
-      - name: Download goal-data
-        uses: actions/download-artifact@v8
-        with:
-          name: goal-data
-          path: public/
+      # - name: Download goal-data
+      #   uses: actions/download-artifact@v8
+      #   with:
+      #     name: goal-data
+      #     path: public/
 
       - name: Download reallog-data
         uses: actions/download-artifact@v8
